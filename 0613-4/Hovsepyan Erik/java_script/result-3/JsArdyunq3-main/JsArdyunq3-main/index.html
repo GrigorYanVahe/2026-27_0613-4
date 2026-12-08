@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Գնումների ցանկ</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="shop-app">
+      <h1>Գնումների ցանկ</h1>
+      <form id="shopForm">
+        <label class="sr-only" for="itemInput">Ապրանք</label>
+        <input id="itemInput" type="text" placeholder="Ի՞նչ գնել" required />
+        <label class="sr-only" for="qtyInput">Քանակ</label>
+        <input id="qtyInput" type="number" min="1" value="1" />
+        <button type="submit">Ավելացնել</button>
+      </form>
+      <ul id="shopList" aria-label="Ապրանքներ"></ul>
+      <p id="emptyMessage">Ցանկը դատարկ է։ Ավելացրեք առաջին ապրանքը։</p>
+      <p id="counter" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

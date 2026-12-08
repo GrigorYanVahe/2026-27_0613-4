@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <title>HTTP և AJAX սերվեր (Node.js)</title>
+</head>
+<body>
+
+    <h3>1. GET մեթոդով ձև (Form)</h3>
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Գրիր որոնվող բառը..." required>
+        <button type="submit">Ուղարկել GET</button>
+    </form>
+
+    <hr>
+
+    <h3>2. POST մեթոդով ձև (Form)</h3>
+    <form action="/login" method="POST">
+        <input type="text" name="username" placeholder="Օգտանուն" required>
+        <button type="submit">Ուղարկել POST</button>
+    </form>
+
+    <hr>
+
+    <h3>3. AJAX հարցումներ (առանց էջը թարմացնելու)</h3>
+    <button id="getAjaxBtn">AJAX GET (Ստանալ)</button>
+    <button id="postAjaxBtn">AJAX POST (Ուղարկել)</button>
+    <p id="output" style="color: green; font-weight: bold;"></p>
+
+    <script>
+        const getAjaxBtn = document.getElementById('getAjaxBtn');
+        const postAjaxBtn = document.getElementById('postAjaxBtn');
+        const output = document.getElementById('output');
+
+        // AJAX GET պարամետրով (?name=Aram)
+        if (getAjaxBtn) {
+            getAjaxBtn.addEventListener('click', function () {
+                fetch('/api/hello?name=Aram', {
+                    method: 'GET'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    output.textContent = data.message;
+                });
+            });
+        }
+
+        // AJAX POST տվյալ ուղարկելու համար
+        if (postAjaxBtn) {
+            postAjaxBtn.addEventListener('click', function () {
+                fetch('/api/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ item: 'Նոր տվյալ AJAX-ով' })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    output.textContent = data.statusText + ' -> ' + data.received;
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
