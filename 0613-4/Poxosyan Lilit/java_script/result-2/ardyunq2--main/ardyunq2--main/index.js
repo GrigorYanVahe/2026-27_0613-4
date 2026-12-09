@@ -5,44 +5,44 @@
 
  console.log("Մակերեսը՝ " + S);
 
-// let number = 8;
+let number = 8;
 
-// if (number > 0) {
-//     console.log("Դրական թիվ");
-// } else if (number < 0) {
-//     console.log("Բացասական թիվ");
-// } else {
-//     console.log("Զրո");
-// }
+if (number > 0) {
+    console.log("Դրական թիվ");
+} else if (number < 0) {
+    console.log("Բացասական թիվ");
+} else {
+    console.log("Զրո");
+}
 
-// for (let i = 1; i <= 10; i++) {
-//     console.log(i);
-// }
+for (let i = 1; i <= 10; i++) {
+    console.log(i);
+}
 
-// function gumar(a, b) {
-//     return a + b;
-// }
+function gumar(a, b) {
+    return a + b;
+}
 
-// let result = gumar(10, 20);
+let result = gumar(10, 20);
 
-// console.log(result);
+console.log(result);
 
-// let a = 15;
-// let b = 25;
-// let c = 10;
+let x = 15;
+let y = 25;
+let z = 10;
 
-// let result = Math.max(a, b, c);
+let max = Math.max(x, y, z);
 
-// console.log(result);
+console.log(max);
 
 // Ցուցադրել հաղորդագրություն
-// alert("Բարի գալուստ");
+alert("Բարի գալուստ");
 
-// // Ցուցադրել բրաուզերի լայնությունը
-// console.log(window.innerWidth);
+// Ցուցադրել բրաուզերի լայնությունը
+console.log(window.innerWidth);
 
-// // Ցուցադրել էկրանի բարձրությունը
-// console.log(screen.height);
+// Ցուցադրել էկրանի բարձրությունը
+console.log(screen.height);
 
-// // Ցուցադրել կայքի հասցեն
-// console.log(location.href);
+// Ցուցադրել կայքի հասցեն
+console.log(location.href);
