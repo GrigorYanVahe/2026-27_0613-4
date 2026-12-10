@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Անձնական տվյալների համակարգ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Անձնական տվյալների համակարգ</h1>
+
+    <!-- Գրանցում -->
+    <div id="registerPage" class="box">
+        <h2>Գրանցում</h2>
+
+        <input type="text" id="regUsername" placeholder="Օգտանուն">
+        <input type="password" id="regPassword" placeholder="Գաղտնաբառ">
+
+        <button id="registerBtn">Գրանցվել</button>
+
+        <p id="registerMessage"></p>
+
+        <p>Արդեն գրանցվա՞ծ եք։
+            <a href="#" id="goLogin">Մուտք գործել</a>
+        </p>
+    </div>
+
+    <!-- Մուտք -->
+    <div id="loginPage" class="box" hidden>
+        <h2>Մուտք համակարգ</h2>
+
+        <input type="text" id="loginUsername" placeholder="Օգտանուն">
+        <input type="password" id="loginPassword" placeholder="Գաղտնաբառ">
+
+        <button id="loginBtn">Մուտք</button>
+
+        <p id="loginMessage"></p>
+
+        <p>Գրանցված չե՞ք։
+            <a href="#" id="goRegister">Գրանցվել</a>
+        </p>
+    </div>
+
+    <!-- Անձնական էջ -->
+    <div id="homePage" hidden>
+
+        <h2>Բարի գալուստ, <span id="currentUser"></span></h2>
+
+        <p id="sessionInfo"></p>
+        <p id="cookieInfo"></p>
+
+        <div class="box">
+            <h3>Ավելացնել նոր տվյալ</h3>
+
+            <input type="text" id="title" placeholder="Վերնագիր">
+
+            <textarea id="description"
+                placeholder="Մուտքագրեք նկարագրությունը"></textarea>
+
+            <button id="saveBtn">Պահպանել</button>
+
+            <p id="saveMessage"></p>
+        </div>
+
+        <div class="box">
+            <h3>Իմ պահպանված տվյալները</h3>
+
+            <div id="notesList"></div>
+        </div>
+
+        <button id="logoutBtn" class="red">Դուրս գալ</button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Օբյեկտներ</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #edf0f5;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #263b59;
+        }
+
+        .section {
+            background: #f1f3f7;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        input {
+            display: block;
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #263b59;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #456b9b;
+        }
+
+        #result {
+            background: #e2eaf5;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            min-height: 40px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Օբյեկտներ</h1>
+    <p>Ուսումնառության արդյունք 4</p>
+
+    <!-- 1. Օբյեկտների ստեղծում -->
+
+    <div class="section">
+
+        <h2>1. Օբյեկտների ստեղծում</h2>
+
+        <input type="text" id="name" placeholder="Ուսանողի անուն">
+
+        <input type="number" id="age" placeholder="Ուսանողի տարիք">
+
+        <button id="createObject">Ստեղծել օբյեկտ</button>
+
+    </div>
+
+
+    <!-- 2. Constructor -->
+
+    <div class="section">
+
+        <h2>2. Constructor</h2>
+
+        <input type="text" id="studentName"
+               placeholder="Անուն">
+
+        <input type="number" id="studentAge"
+               placeholder="Տարիք">
+
+        <input type="text" id="studentGroup"
+               placeholder="Խումբ">
+
+        <button id="createStudent">Ստեղծել ուսանող</button>
+
+    </div>
+
+
+    <!-- 3. Methods, Getters and Setters -->
+
+    <div class="section">
+
+        <h2>3. Methods, Getters and Setters</h2>
+
+        <button id="showMethod">Կանչել մեթոդը</button>
+
+        <button id="changeName">Փոխել անունը</button>
+
+        <button id="showGetter">Ցուցադրել Getter-ը</button>
+
+    </div>
+
+
+    <!-- 4. Prototype -->
+
+    <div class="section">
+
+        <h2>4. Prototype</h2>
+
+        <button id="addPrototype">Ավելացնել Prototype մեթոդ</button>
+
+        <button id="usePrototype">Օգտագործել Prototype-ը</button>
+
+    </div>
+
+
+    <!-- 5. JSON -->
+
+    <div class="section">
+
+        <h2>5. Աշխատանք JSON-ի հետ</h2>
+
+        <button id="convertJSON">Օբյեկտը դարձնել JSON</button>
+
+        <button id="readJSON">Կարդալ JSON տվյալները</button>
+
+    </div>
+
+
+    <!-- Արդյունք -->
+
+    <h2>Արդյունք</h2>
+
+    <div id="result">
+        Արդյունքը կհայտնվի այստեղ։
+    </div>
+
+</div>
+
+</body>
+</html>

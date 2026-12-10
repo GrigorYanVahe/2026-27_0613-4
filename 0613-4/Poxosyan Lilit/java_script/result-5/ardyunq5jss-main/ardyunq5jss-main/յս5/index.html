@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>jQuery աշխատանք</title>
+
+    <!-- CSS ֆայլին միացում -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery գրադարան -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- JavaScript ֆայլին միացում -->
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>jQuery գրադարան</h1>
+
+    <p>Ուսումնառության արդյունք 5</p>
+
+
+    <!-- 1. jQuery մեթոդներ -->
+
+    <div class="section">
+
+        <h2>1. Աշխատանք jQuery-ի հետ</h2>
+
+        <input type="text" id="userName"
+               placeholder="Մուտքագրեք անունը">
+
+        <button id="showName">Ցուցադրել անունը</button>
+
+        <button id="hideName">Թաքցնել</button>
+
+        <button id="showAgain">Ցուցադրել</button>
+
+        <p id="nameResult"></p>
+
+    </div>
+
+
+    <!-- 2. CSS և Animate -->
+
+    <div class="section">
+
+        <h2>2. CSS և Animate մեթոդներ</h2>
+
+        <div id="box"></div>
+
+        <button id="changeColor">Փոխել գույնը</button>
+
+        <button id="animateBox">Շարժել պատկերը</button>
+
+        <button id="resetBox">Վերականգնել</button>
+
+    </div>
+
+
+    <!-- 3. Events -->
+
+    <div class="section">
+
+        <h2>3. Իրադարձություններ (Events)</h2>
+
+        <input type="text" id="eventInput"
+               placeholder="Գրեք որևէ տեքստ">
+
+        <p id="eventResult">Սպասում եմ մուտքագրման։</p>
+
+        <button id="eventButton">Սեղմեք այստեղ</button>
+
+    </div>
+
+
+    <!-- 4. AJAX GET -->
+
+    <div class="section">
+
+        <h2>4. AJAX GET հարցում</h2>
+
+        <button id="getData">Ստանալ տվյալներ</button>
+
+        <div id="getResult"></div>
+
+    </div>
+
+
+    <!-- 5. AJAX POST -->
+
+    <div class="section">
+
+        <h2>5. AJAX POST հարցում</h2>
+
+        <input type="text" id="postTitle"
+               placeholder="Գրառման վերնագիր">
+
+        <input type="text" id="postBody"
+               placeholder="Գրառման նկարագրություն">
+
+        <button id="sendData">Ուղարկել տվյալները</button>
+
+        <div id="postResult"></div>
+
+    </div>
+
+
+    <!-- Ընդհանուր արդյունք -->
+
+    <div id="result">
+        Արդյունքները կհայտնվեն այստեղ։
+    </div>
+
+</div>
+
+</body>
+</html>
