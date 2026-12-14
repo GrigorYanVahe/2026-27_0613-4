@@ -1,0 +1,312 @@
+// Ուսումնառության արդյունք 4 (կետեր 318–319)
+// Տվյալների բազա կայքում, տվյալների պահպանում և ստացում, ճշտության ստուգում,
+// օգտատիրոջ սեսիա, մուտք (միայն սեփական տվյալները) և cookie-ներ
+// Լեզու՝ JavaScript (Node.js)։ Բազա՝ SQLite (Node.js-ի ներդրված node:sqlite մոդուլ)։
+// Մեկ ֆայլ, առանց լրացուցիչ գրադարանների։ Պահանջվում է Node.js 22.13 կամ ավելի նոր։
+// Գործարկում՝ node database-sessions-cookies-site.js  →  http://localhost:3000
+
+const http = require('http');
+const crypto = require('crypto');
+const { DatabaseSync } = require('node:sqlite');
+
+const PORT = 3000;
+const MONTH = 30 * 24 * 3600;
+
+// ================= 1–2. Բազա, աղյուսակներ, կապեր և միացում =================
+const db = new DatabaseSync('notes.db');
+db.exec(`
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  description TEXT
+);
+
+-- notes-ը կապված է users-ի (1:N) և categories-ի (1:N) հետ
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category_id INTEGER NOT NULL REFERENCES categories(id),
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);`);
+
+if (db.prepare('SELECT COUNT(*) AS n FROM categories').get().n === 0) {
+  const add = db.prepare('INSERT INTO categories (name, description) VALUES (?, ?)');
+  add.run('Ուսում', 'Դասեր, առաջադրանքներ և քննություններ');
+  add.run('Աշխատանք', 'Աշխատանքային գործեր և հանդիպումներ');
+  add.run('Անձնական', 'Մտքեր, պլաններ և հիշեցումներ');
+}
+
+// ================= Գաղտնաբառեր =================
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  return salt + ':' + crypto.scryptSync(password, salt, 64).toString('hex');
+}
+function checkPassword(password, stored) {
+  const [salt, hash] = stored.split(':');
+  const test = crypto.scryptSync(password, salt, 64);
+  return crypto.timingSafeEqual(test, Buffer.from(hash, 'hex'));
+}
+
+// ================= 6. Սեսիաներ (պահվում են սերվերում) =================
+const sessions = new Map();
+
+function getSession(req, res) {
+  const cookies = parseCookies(req);
+  let sid = cookies.sid;
+  if (!sid || !sessions.has(sid)) {
+    sid = crypto.randomBytes(24).toString('hex');
+    sessions.set(sid, {});
+    setCookie(res, 'sid', sid, { httpOnly: true });
+  }
+  return { id: sid, data: sessions.get(sid) };
+}
+
+// ================= 8. Cookie-ներ =================
+function parseCookies(req) {
+  const out = {};
+  (req.headers.cookie || '').split(';').forEach(part => {
+    const i = part.indexOf('=');
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  });
+  return out;
+}
+function setCookie(res, name, value, { maxAge, httpOnly } = {}) {
+  let c = `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax`;
+  if (maxAge !== undefined) c += `; Max-Age=${maxAge}`;
+  if (httpOnly) c += '; HttpOnly';
+  const prev = res.getHeader('Set-Cookie') || [];
+  res.setHeader('Set-Cookie', [...prev, c]);
+}
+
+// ================= Օգնական ֆունկցիաներ =================
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', ch => { raw += ch; if (raw.length > 1e5) reject(new Error('Չափազանց մեծ հարցում')); });
+    req.on('end', () => resolve(Object.fromEntries(new URLSearchParams(raw))));
+  });
+}
+
+function redirect(res, to) { res.writeHead(302, { Location: to }); res.end(); }
+
+function errors(list) {
+  return list.length ? `<div class="msg error"><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+}
+
+function page(session, title, body) {
+  const s = session.data;
+  const flash = s.flash;
+  delete s.flash;
+  const nav = s.userId
+    ? `<a href="/notes">Իմ նշումները</a><span>Բարև, ${esc(s.username)}</span><a href="/logout">Ելք</a>`
+    : `<a href="/login">Մուտք</a><a href="/register">Գրանցում</a>`;
+  return `<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<style>
+:root{--bg:#EEF2F1;--ink:#1D2B33;--muted:#5B6B72;--accent:#1F6F78;--card:#fff;--line:#CBD5D3;--err:#A3302A;--okbg:#DCEFE7;--errbg:#F6DEDB;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131A1D;--ink:#E3EAEC;--muted:#98A8AE;--accent:#6CC3C9;--card:#1C2529;--line:#33434A;--err:#F08C80;--okbg:#1F3B30;--errbg:#3F2422;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:1rem 1.5rem;background:var(--card);border-bottom:1px solid var(--line)}
+nav a,nav span{color:var(--ink);text-decoration:none;margin-left:1rem}nav .logo{margin:0;font-weight:800;font-size:1.25rem;color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:2rem 1.25rem}h1{font-size:2rem;line-height:1.2;margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.cat{background:var(--card);border-left:4px solid var(--accent);padding:1rem}.cat h3{margin:0}
+.info,small{color:var(--muted)}
+form{display:grid;gap:.8rem;max-width:480px;margin-bottom:2rem}
+form.add{max-width:none;background:var(--card);padding:1.25rem;border:1px solid var(--line)}
+label{display:grid;gap:.25rem;font-weight:600}label.row{display:flex;gap:.5rem;align-items:center;font-weight:400}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button,.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--card);border:0;padding:.65rem 1.1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.msg{padding:.75rem 1rem;margin-bottom:1rem}.msg.ok{background:var(--okbg)}.msg.error{background:var(--errbg);color:var(--err)}.msg ul{margin:0;padding-left:1.2rem}
+.note{background:var(--card);border:1px solid var(--line);padding:1rem 1.25rem;margin-bottom:1rem}
+.note header,.note footer{display:flex;justify-content:space-between;align-items:center;gap:1rem}.note h3{margin:0}.note form{margin:0}
+.tag{font-size:.85rem;background:var(--bg);padding:.15rem .6rem}.del{background:transparent;color:var(--err);padding:.3rem .5rem}
+footer.site{text-align:center;color:var(--muted);padding:2rem}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="/">Նշումներ</a><div>${nav}</div></nav>
+<main>
+<h1>${esc(title)}</h1>
+${flash ? `<div class="msg ok">${esc(flash)}</div>` : ''}
+${body}
+</main>
+<footer class="site">Կայք՝ JavaScript (Node.js) և SQLite</footer>
+</body>
+</html>`;
+}
+
+const fmt = d => new Date(d.replace(' ', 'T') + 'Z').toLocaleString('hy-AM');
+
+// ================= Էջեր =================
+function homePage(req, res, session) {
+  const cookies = parseCookies(req);
+  const last = cookies.last_visit;
+  const visits = (parseInt(cookies.visits) || 0) + 1;
+  setCookie(res, 'last_visit', new Date().toISOString(), { maxAge: MONTH });
+  setCookie(res, 'visits', String(visits), { maxAge: MONTH });
+
+  // 3. Դինամիկ էջ՝ տարրերը վերցվում են բազայից
+  const cats = db.prepare(`SELECT c.name, c.description, COUNT(n.id) AS cnt
+                           FROM categories c LEFT JOIN notes n ON n.category_id = c.id
+                           GROUP BY c.id ORDER BY c.id`).all();
+  const info = last
+    ? `Ձեր վերջին այցը՝ ${esc(new Date(last).toLocaleString('hy-AM'))}։ Այցերի քանակը՝ ${visits}։`
+    : 'Բարի գալուստ։ Սա Ձեր առաջին այցն է։';
+  const cards = cats.map(c => `<section class="cat"><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><small>Նշումներ՝ ${c.cnt}</small></section>`).join('');
+  return page(session, 'Պահիր քո մտքերը մեկ տեղում', `<p class="info">${info}</p><h2>Կատեգորիաներ</h2><div class="grid">${cards}</div>
+    ${session.data.userId ? '' : '<p><a class="btn" href="/register">Ստեղծել հաշիվ</a></p>'}`);
+}
+
+function registerForm(u = '', em = '') {
+  return `<form method="post">
+  <label>Օգտանուն <input name="username" value="${esc(u)}" required></label>
+  <label>Էլ. փոստ <input type="email" name="email" value="${esc(em)}" required></label>
+  <label>Գաղտնաբառ <input type="password" name="password" required></label>
+  <label>Կրկնել գաղտնաբառը <input type="password" name="password2" required></label>
+  <button>Գրանցվել</button>
+</form>`;
+}
+
+function loginForm(u = '', remember = false) {
+  return `<form method="post">
+  <label>Օգտանուն <input name="username" value="${esc(u)}" required></label>
+  <label>Գաղտնաբառ <input type="password" name="password" required></label>
+  <label class="row"><input type="checkbox" name="remember" ${remember ? 'checked' : ''}> Հիշել օգտանունը</label>
+  <button>Մուտք գործել</button>
+</form>
+<p>Հաշիվ չունե՞ք։ <a href="/register">Գրանցվեք</a></p>`;
+}
+
+// 7. Օգտատերը տեսնում է միայն իր տվյալները
+function notesPage(session, err = [], t = '', b = '', c = 0) {
+  const cats = db.prepare('SELECT id, name FROM categories ORDER BY id').all();
+  const notes = db.prepare(`SELECT n.*, c.name AS cat FROM notes n JOIN categories c ON c.id = n.category_id
+                            WHERE n.user_id = ? ORDER BY n.id DESC`).all(session.data.userId);
+  const options = cats.map(x => `<option value="${x.id}" ${x.id === c ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  const list = notes.length
+    ? notes.map(n => `<article class="note">
+        <header><h3>${esc(n.title)}</h3><span class="tag">${esc(n.cat)}</span></header>
+        <p>${esc(n.body).replace(/\n/g, '<br>')}</p>
+        <footer><small>${esc(fmt(n.created_at))}</small>
+          <form method="post" action="/notes/delete"><button class="del" name="id" value="${n.id}">Ջնջել</button></form></footer>
+      </article>`).join('')
+    : '<p class="info">Դեռ նշումներ չունեք։ Ավելացրեք առաջինը վերևի ձևով։</p>';
+  return page(session, 'Իմ նշումները', `${errors(err)}
+<form method="post" class="add">
+  <label>Վերնագիր <input name="title" value="${esc(t)}" maxlength="100" required></label>
+  <label>Կատեգորիա <select name="category_id" required><option value="">— Ընտրեք —</option>${options}</select></label>
+  <label>Տեքստ <textarea name="body" rows="4" required>${esc(b)}</textarea></label>
+  <button>Պահպանել նշումը</button>
+</form>
+${list}`);
+}
+
+// ================= Սերվեր և երթուղիներ =================
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+  const p = url.pathname;
+  const isPost = req.method === 'POST';
+  const session = getSession(req, res);
+  const s = session.data;
+  const html = body => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(body); };
+
+  try {
+    if (p === '/' && !isPost) return html(homePage(req, res, session));
+
+    // ---------- Գրանցում (4. պահպանում բազայում, 5. ստուգում) ----------
+    if (p === '/register') {
+      if (!isPost) return html(page(session, 'Գրանցում', registerForm()));
+      const f = await readBody(req);
+      const u = (f.username || '').trim(), em = (f.email || '').trim(), pw = f.password || '';
+      const err = [];
+      if (!/^[A-Za-z0-9_]{3,50}$/.test(u)) err.push('Օգտանունը պետք է լինի 3–50 նիշ՝ լատինատառեր, թվեր կամ _։');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) err.push('Էլ. փոստի հասցեն սխալ է։');
+      if (pw.length < 6) err.push('Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։');
+      if (pw !== f.password2) err.push('Գաղտնաբառերը չեն համընկնում։');
+      if (!err.length && db.prepare('SELECT id FROM users WHERE username = ? OR email = ?').get(u, em))
+        err.push('Այս օգտանունը կամ էլ. փոստն արդեն զբաղված է։');
+      if (err.length) return html(page(session, 'Գրանցում', errors(err) + registerForm(u, em)));
+      db.prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)').run(u, em, hashPassword(pw));
+      s.flash = 'Գրանցումը հաջողվեց։ Այժմ մուտք գործեք։';
+      return redirect(res, '/login');
+    }
+
+    // ---------- Մուտք (6. սեսիա, 8. cookie) ----------
+    if (p === '/login') {
+      if (!isPost) {
+        const saved = parseCookies(req).remember_user || '';
+        return html(page(session, 'Մուտք', loginForm(saved, !!saved)));
+      }
+      const f = await readBody(req);
+      const u = (f.username || '').trim();
+      const user = db.prepare('SELECT * FROM users WHERE username = ?').get(u);
+      if (user && checkPassword(f.password || '', user.password)) {
+        sessions.delete(session.id);                         // նոր սեսիա՝ անվտանգության համար
+        const sid = crypto.randomBytes(24).toString('hex');
+        sessions.set(sid, { userId: user.id, username: user.username });
+        res.setHeader('Set-Cookie', []);
+        setCookie(res, 'sid', sid, { httpOnly: true });
+        if (f.remember) setCookie(res, 'remember_user', u, { maxAge: MONTH });
+        else setCookie(res, 'remember_user', '', { maxAge: 0 });
+        return redirect(res, '/notes');
+      }
+      return html(page(session, 'Մուտք', errors(['Օգտանունը կամ գաղտնաբառը սխալ է։']) + loginForm(u)));
+    }
+
+    // ---------- Միայն մուտք գործած օգտատերերի համար ----------
+    if (p.startsWith('/notes') && !s.userId) return redirect(res, '/login');
+
+    if (p === '/notes') {
+      if (!isPost) return html(notesPage(session));
+      const f = await readBody(req);
+      const t = (f.title || '').trim(), b = (f.body || '').trim(), c = parseInt(f.category_id) || 0;
+      const err = [];
+      if (t.length < 2 || t.length > 100) err.push('Վերնագիրը պետք է լինի 2–100 նիշ։');
+      if (!b) err.push('Գրեք նշման տեքստը։');
+      if (!db.prepare('SELECT id FROM categories WHERE id = ?').get(c)) err.push('Ընտրեք կատեգորիա։');
+      if (err.length) return html(notesPage(session, err, t, b, c));
+      db.prepare('INSERT INTO notes (user_id, category_id, title, body) VALUES (?, ?, ?, ?)').run(s.userId, c, t, b);
+      s.flash = 'Նշումը պահպանվեց։';
+      return redirect(res, '/notes');
+    }
+
+    if (p === '/notes/delete' && isPost) {
+      const f = await readBody(req);
+      db.prepare('DELETE FROM notes WHERE id = ? AND user_id = ?').run(parseInt(f.id) || 0, s.userId);
+      s.flash = 'Նշումը ջնջվեց։';
+      return redirect(res, '/notes');
+    }
+
+    if (p === '/logout') {
+      sessions.delete(session.id);
+      setCookie(res, 'sid', '', { maxAge: 0 });
+      return redirect(res, '/');
+    }
+
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(page(session, 'Էջը չի գտնվել', '<p><a href="/">Գլխավոր էջ</a></p>'));
+  } catch (e) {
+    console.error(e);
+    res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(page(session, 'Սերվերի սխալ', `<p class="info">${esc(e.message)}</p>`));
+  }
+}).listen(PORT, () => console.log(`Կայքը աշխատում է՝ http://localhost:${PORT}`));

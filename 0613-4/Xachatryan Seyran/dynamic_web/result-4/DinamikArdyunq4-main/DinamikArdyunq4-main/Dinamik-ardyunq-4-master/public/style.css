@@ -1,0 +1,288 @@
+/* ---------- Токены ---------- */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --text: #1c2333;
+  --muted: #6b7488;
+  --line: #d9deea;
+  --accent: #3d4fd6;
+  --accent-hover: #3141b8;
+  --accent-soft: #e4e8fd;
+  --danger: #d6336c;
+  --danger-soft: #fde4ee;
+  --ok-bg: #dcf5e4;
+  --ok-text: #14602e;
+  --err-bg: #fde4e4;
+  --err-text: #9b1c1c;
+  --shadow: 0 1px 2px rgba(28, 35, 51, .06), 0 4px 14px rgba(28, 35, 51, .06);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body.dark {
+  --bg: #14161c;
+  --surface: #1e212a;
+  --surface-2: #252935;
+  --text: #e8eaf0;
+  --muted: #98a0b3;
+  --line: #313646;
+  --accent: #7c8cff;
+  --accent-hover: #98a4ff;
+  --accent-soft: #2a2f55;
+  --danger: #ff6b9a;
+  --danger-soft: #3d2030;
+  --ok-bg: #173826;
+  --ok-text: #8fe0aa;
+  --err-bg: #40201f;
+  --err-text: #ffaaa5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+/* ---------- База ---------- */
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+body.dark { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color .25s, color .25s;
+}
+
+h2 {
+  margin: 32px 0 16px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+main > h2:first-child { margin-top: 8px; }
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: .95rem;
+}
+
+nav span { color: var(--muted); }
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color .15s, color .15s;
+}
+nav a:hover { background: var(--accent-soft); color: var(--accent); }
+
+header button {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+header button:hover { background: var(--surface-2); border-color: var(--muted); }
+
+/* ---------- Контент ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+/* ---------- Формы ---------- */
+form:not(.inline) {
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+form label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+
+textarea { resize: vertical; min-height: 84px; }
+
+input:hover, select:hover, textarea:hover { border-color: var(--muted); }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------- Кнопки ---------- */
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s, transform .05s;
+}
+button:hover { background: var(--accent-hover); }
+button:active { transform: translateY(1px); }
+
+body.dark button { color: #12142a; }
+body.dark header button { color: var(--text); }
+
+button.danger {
+  padding: 6px 12px;
+  font-size: .85rem;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+button.danger:hover { background: var(--danger); color: #fff; }
+body.dark button.danger { color: var(--danger); }
+body.dark button.danger:hover { background: var(--danger); color: #1a0a12; }
+
+form.inline { display: inline; }
+
+/* ---------- Заметки ---------- */
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.note h3 {
+  width: 100%;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.note h3 small {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 10px;
+  vertical-align: middle;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.note p {
+  width: 100%;
+  margin: 4px 0 8px;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.note p:empty { display: none; }
+
+.note > small {
+  flex: 1;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+/* ---------- Сообщения ---------- */
+.flash {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid currentColor;
+  font-weight: 500;
+}
+.flash.ok { background: var(--ok-bg); color: var(--ok-text); }
+.flash.error { background: var(--err-bg); color: var(--err-text); }
+
+/* ---------- Подвал ---------- */
+footer {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 520px) {
+  header { padding: 10px 16px; }
+  main { margin: 20px auto; }
+  form:not(.inline) { padding: 16px; }
+  .note { padding: 14px 16px; }
+}
+
+/* ---------- Уважаем настройку «меньше анимации» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  button:active { transform: none; }
+}

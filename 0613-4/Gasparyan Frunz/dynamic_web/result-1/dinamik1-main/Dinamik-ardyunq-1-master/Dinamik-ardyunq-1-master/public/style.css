@@ -1,0 +1,21 @@
+body{
+    background-color: white;
+}
+h1{
+    color: black;
+}
+p{
+    font-family: 'Courier New', Courier, monospace;
+}
+span{
+    border-bottom: 1px solid;
+}
+button{
+    width: 100;
+    border: none;
+    border-radius: 5px;
+    background-color: red;
+    padding: 8px;
+    font-size: 15px;
+    font-family: 'Courier New', Courier, monospace;
+}

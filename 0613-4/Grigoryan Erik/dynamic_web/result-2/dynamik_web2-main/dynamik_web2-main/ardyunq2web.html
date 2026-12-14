@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript և BOM</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 40px 15px;
+    background: linear-gradient(135deg, #164e9c, #7138a8);
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e0e7ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+}
+
+.card h2 {
+    color: #60a5fa;
+    margin-bottom: 18px;
+}
+
+.card p {
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    margin: 5px;
+    width: 200px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #60a5fa;
+}
+
+.result {
+    background: #0f172a;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #93c5fd;
+    min-height: 45px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.clock {
+    font-size: 35px;
+    color: #60a5fa;
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    input {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    button {
+        margin: 5px 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JavaScript և BOM</h1>
+    <p>Ուսումնական ինտերակտիվ ծրագիր</p>
+</header>
+
+<div class="container">
+
+    <!-- 1. Օգտվողի տվյալներ -->
+    <div class="card">
+        <h2>1. Օգտվողի տվյալներ</h2>
+        <p>Մուտքագրիր քո անունը։</p>
+
+        <input type="text" id="username" placeholder="Գրիր քո անունը">
+
+        <button onclick="showName()">Մուտք</button>
+
+        <div class="result" id="nameResult">
+            Այստեղ կհայտնվի քո անունը։
+        </div>
+    </div>
+
+    <!-- 2. Տվյալների տեսակներ -->
+    <div class="card">
+        <h2>2. Փոփոխականներ և տվյալների տեսակներ</h2>
+        <p>Օգտագործվում են var, let, const և տվյալների տարբեր տեսակներ։</p>
+
+        <button onclick="showTypes()">Ցուցադրել տվյալները</button>
+
+        <div class="result" id="typeResult"></div>
+    </div>
+
+    <!-- 3. Հաշվիչ -->
+    <div class="card">
+        <h2>3. Մաթեմատիկական գործողություններ</h2>
+
+        <input type="number" id="num1" placeholder="Առաջին թիվ">
+        <input type="number" id="num2" placeholder="Երկրորդ թիվ">
+
+        <br>
+
+        <button onclick="calculate('+')">Գումարում +</button>
+        <button onclick="calculate('-')">Հանում -</button>
+        <button onclick="calculate('*')">Բազմապատկում *</button>
+        <button onclick="calculate('/')">Բաժանում /</button>
+
+        <div class="result" id="calcResult">Արդյունքը՝</div>
+    </div>
+
+    <!-- 4. Համեմատություն -->
+    <div class="card">
+        <h2>4. Թվերի համեմատություն</h2>
+
+        <input type="number" id="compare1" placeholder="Առաջին թիվ">
+        <input type="number" id="compare2" placeholder="Երկրորդ թիվ">
+
+        <button onclick="compareNumbers()">Համեմատել</button>
+
+        <div class="result" id="compareResult"></div>
+    </div>
+
+    <!-- 5. Ֆունկցիաներ -->
+    <div class="card">
+        <h2>5. Ֆունկցիաներ և պատրաստի մեթոդներ</h2>
+
+        <button onclick="showMath()">Գործարկել ֆունկցիաները</button>
+
+        <div class="result" id="mathResult"></div>
+    </div>
+
+    <!-- 6. Error Handling -->
+    <div class="card">
+        <h2>6. Սխալների մշակում (Error Handling)</h2>
+
+        <button onclick="testError()">Ստուգել սխալը</button>
+
+        <div class="result" id="errorResult"></div>
+    </div>
+
+    <!-- 7. BOM -->
+    <div class="card">
+        <h2>7. BOM - Browser Object Model</h2>
+        <p>Փորձարկիր բրաուզերի հնարավորությունները։</p>
+
+        <div class="grid">
+            <div>
+                <button onclick="showWindow()">Window</button>
+                <button onclick="showScreen()">Screen</button>
+            </div>
+
+            <div>
+                <button onclick="showLocation()">Location</button>
+                <button onclick="showHistory()">History</button>
+            </div>
+
+            <div>
+                <button onclick="showNavigator()">Navigator</button>
+                <button onclick="showCookie()">Cookies</button>
+            </div>
+        </div>
+
+        <div class="result" id="bomResult">
+            Ընտրիր BOM-ի որևէ բաժին։
+        </div>
+    </div>
+
+    <!-- 8. Popup -->
+    <div class="card">
+        <h2>8. Popup Alerts</h2>
+
+        <button onclick="alertMessage()">Alert</button>
+        <button onclick="confirmMessage()">Confirm</button>
+        <button onclick="promptMessage()">Prompt</button>
+
+        <div class="result" id="popupResult"></div>
+    </div>
+
+    <!-- 9. Timing -->
+    <div class="card">
+        <h2>9. Timing - Ժամանակի կառավարում</h2>
+
+        <div class="clock" id="clock">00:00:00</div>
+
+        <button onclick="startTimer()">Սկսել ժամացույցը</button>
+        <button onclick="stopTimer()">Կանգնեցնել</button>
+        <button onclick="delayedMessage()">Հաղորդագրություն 3 վայրկյանից</button>
+
+        <div class="result" id="timeResult"></div>
+    </div>
+
+</div>
+
+<footer>
+    JavaScript և BOM | Ուսումնական նախագիծ
+</footer>
+
+<script>
+
+// 1. Փոփոխականներ
+var username;
+let age = 18;
+const country = "Armenia";
+
+// 2. Օգտվողի անուն
+function showName() {
+    username = document.getElementById("username").value.trim();
+
+    if (username === "") {
+        alert("Խնդրում եմ գրիր քո անունը։");
+        return;
+    }
+
+    document.getElementById("nameResult").innerHTML =
+        "Բարի գալուստ, " + username + "!";
+
+    document.cookie = "username=" +
+        encodeURIComponent(username) + "; path=/";
+}
+
+// 3. Տվյալների տեսակներ
+function showTypes() {
+    let number = 25;
+    let text = "JavaScript";
+    let boolean = true;
+    let array = [1, 2, 3];
+    let date = new Date();
+    let object = {name: "User"};
+    let empty;
+    let nothing = null;
+
+    document.getElementById("typeResult").innerHTML =
+        "Number: " + typeof number + "<br>" +
+        "String: " + typeof text + "<br>" +
+        "Boolean: " + typeof boolean + "<br>" +
+        "Array: " + Array.isArray(array) + "<br>" +
+        "Date: " + date.toLocaleDateString() + "<br>" +
+        "Object: " + typeof object + "<br>" +
+        "Undefined: " + typeof empty + "<br>" +
+        "Null: " + nothing;
+}
+
+// 4. Հաշվիչ
+function calculate(operator) {
+    let first = document.getElementById("num1").value;
+    let second = document.getElementById("num2").value;
+
+    if (first === "" || second === "") {
+        document.getElementById("calcResult").innerHTML =
+            "Մուտքագրիր երկու թիվ։";
+        return;
+    }
+
+    let a = Number(first);
+    let b = Number(second);
+    let result;
+
+    switch (operator) {
+        case "+":
+            result = a + b;
+            break;
+
+        case "-":
+            result = a - b;
+            break;
+
+        case "*":
+            result = a * b;
+            break;
+
+        case "/":
+            result = b !== 0 ? a / b : "Բաժանել զրոյի չի կարելի";
+            break;
+    }
+
+    document.getElementById("calcResult").innerHTML =
+        "Արդյունքը՝ " + result;
+}
+
+// 5. Թվերի համեմատություն
+function compareNumbers() {
+    let first = document.getElementById("compare1").value;
+    let second = document.getElementById("compare2").value;
+
+    if (first === "" || second === "") {
+        document.getElementById("compareResult").innerHTML =
+            "Մուտքագրիր երկու թիվ։";
+        return;
+    }
+
+    let a = Number(first);
+    let b = Number(second);
+
+    document.getElementById("compareResult").innerHTML =
+        "Առաջին թիվը մեծ է՝ " + (a > b) + "<br>" +
+        "Երկրորդ թիվը մեծ է՝ " + (a < b) + "<br>" +
+        "Թվերը հավասար են՝ " + (a === b);
+}
+
+// 6. Ֆունկցիաներ և պատրաստի մեթոդներ
+function showMath() {
+    document.getElementById("mathResult").innerHTML =
+        "Մեծագույն թիվ՝ " + Math.max(10, 20, 30) + "<br>" +
+        "Փոքրագույն թիվ՝ " + Math.min(10, 20, 30) + "<br>" +
+        "Կլորացում՝ " + Math.round(4.7) + "<br>" +
+        "Պատահական թիվ՝ " + Math.random().toFixed(2);
+}
+
+// 7. Սխալների մշակում
+function testError() {
+    try {
+        console.log(unknownVariable);
+    } catch (error) {
+        document.getElementById("errorResult").innerHTML =
+            "Սխալը հայտնաբերվեց և մշակվեց։";
+    }
+}
+
+// 8. Window
+function showWindow() {
+    document.getElementById("bomResult").innerHTML =
+        "Window-ը բրաուզերի հիմնական պատուհանն է։";
+}
+
+// 9. Screen
+function showScreen() {
+    document.getElementById("bomResult").innerHTML =
+        "Էկրանի լայնությունը՝ " + screen.width + "<br>" +
+        "Էկրանի բարձրությունը՝ " + screen.height;
+}
+
+// 10. Location
+function showLocation() {
+    document.getElementById("bomResult").innerHTML =
+        "Կայքի հասցեն՝ " + location.href;
+}
+
+// 11. History
+function showHistory() {
+    document.getElementById("bomResult").innerHTML =
+        "Պատմության էջերի քանակը՝ " + history.length;
+}
+
+// 12. Navigator
+function showNavigator() {
+    document.getElementById("bomResult").innerHTML =
+        "Բրաուզերի տվյալներ՝ " + navigator.userAgent;
+}
+
+// 13. Cookies
+function showCookie() {
+    document.getElementById("bomResult").innerHTML =
+        "Պահպանված տվյալներ՝ " +
+        (document.cookie || "Տվյալներ դեռ չկան");
+}
+
+// 14. Alert
+function alertMessage() {
+    alert("Բարև։ Սա Alert հաղորդագրություն է։");
+}
+
+// 15. Confirm
+function confirmMessage() {
+    let answer = confirm("Դու հավանո՞ւմ ես այս ծրագիրը։");
+
+    document.getElementById("popupResult").innerHTML =
+        answer ? "Դու ընտրեցիր Այո։" : "Դու ընտրեցիր Ոչ։";
+}
+
+// 16. Prompt
+function promptMessage() {
+    let answer = prompt("Գրիր քո անունը։");
+
+    if (answer !== null) {
+        document.getElementById("popupResult").innerHTML =
+            "Բարև, " + answer + "!";
+    }
+}
+
+// 17. Ժամացույց
+let timer = null;
+
+function startTimer() {
+    if (timer !== null) return;
+
+    function updateClock() {
+        document.getElementById("clock").innerHTML =
+            new Date().toLocaleTimeString();
+    }
+
+    updateClock();
+    timer = setInterval(updateClock, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timer);
+    timer = null;
+}
+
+// 18. SetTimeout
+function delayedMessage() {
+    document.getElementById("timeResult").innerHTML =
+        "Սպասում ենք 3 վայրկյան...";
+
+    setTimeout(function() {
+        document.getElementById("timeResult").innerHTML =
+            "3 վայրկյանն անցավ։";
+    }, 3000);
+}
+
+</script>
+
+</body>
+</html>
