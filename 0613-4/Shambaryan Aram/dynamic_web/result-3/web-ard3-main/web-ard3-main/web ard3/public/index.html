@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP հաղորդագրություններ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Հաղորդագրությունների համակարգ</h1>
+
+        <h2>Որոնել հաղորդագրություն (GET)</h2>
+
+        <form id="searchForm">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Գրիր անունը"
+            >
+
+            <button type="submit">Որոնել</button>
+
+        </form>
+
+        <h2>Ավելացնել հաղորդագրություն (POST)</h2>
+
+        <form id="messageForm">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Քո անունը"
+                required
+            >
+
+            <textarea
+                name="text"
+                placeholder="Գրիր հաղորդագրությունը"
+                required
+            ></textarea>
+
+            <button type="submit">Ուղարկել</button>
+
+        </form>
+
+        <h2>Հաղորդագրությունների ցանկ</h2>
+
+        <div id="messageList"></div>
+
+        <h2>HTTP մեթոդների փորձարկում</h2>
+
+        <div class="buttons">
+            <button onclick="testMethod('HEAD')">HEAD</button>
+            <button onclick="testMethod('OPTIONS')">OPTIONS</button>
+        </div>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

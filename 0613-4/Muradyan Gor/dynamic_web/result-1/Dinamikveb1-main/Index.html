@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="hy" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Աստղային Օրակուլ | Բախտի և Ճակատագրի Կայք</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Armenian Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'sans-serif'],
+                        serif: ['"Noto Serif Armenian"', 'serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#05040d',
+                            900: '#0b081d',
+                            800: '#151033',
+                            700: '#231b52',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(251, 191, 36, 0.2), inset 0 0 20px rgba(139, 92, 246, 0.3)' },
+                            '100%': { boxShadow: '0 0 45px rgba(251, 191, 36, 0.6), inset 0 0 35px rgba(167, 139, 250, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        // Տվյալ ստանալու ֆունկցիա
+        async function getData() {
+            const response = await fetch('http://localhost:3000/api/data');
+            const data = await response.json();
+            document.getElementById('result').innerText = data.message + ' (' + data.time + ')';
+        }
+
+        // Տվյալ ուղարկելու ֆունկցիա
+        async function sendData() {
+            const response = await fetch('http://localhost:3000/api/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: 'Արամ', text: 'Բարև սերվեր' })
+            });
+            const data = await response.json();
+            alert('Սերվերը պատասխանեց՝ ' + data.status);
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05040d;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            font-family: 'Noto Sans Armenian', sans-serif;
+        }
+
+        h1, h2, h3, .font-mystic {
+            font-family: 'Noto Serif Armenian', serif;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-panel {
+            background: rgba(21, 16, 51, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 12px 40px 0 rgba(251, 191, 36, 0.12);
+        }
+
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #fde047 100%);
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Crystal Ball Styling */
+        .crystal-orb {
+            background: radial-gradient(circle at 32% 30%, 
+                rgba(255, 255, 255, 0.75) 0%, 
+                rgba(196, 181, 253, 0.35) 18%, 
+                rgba(109, 40, 217, 0.55) 48%, 
+                rgba(30, 27, 75, 0.9) 80%, 
+                rgba(10, 7, 28, 1) 100%);
+            box-shadow: 
+                0 0 40px rgba(139, 92, 246, 0.4),
+                0 0 80px rgba(251, 191, 36, 0.15),
+                inset -15px -15px 35px rgba(0, 0, 0, 0.85),
+                inset 10px 10px 25px rgba(255, 255, 255, 0.3);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .crystal-orb.active-vision {
+            background: radial-gradient(circle at 35% 30%, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(253, 224, 71, 0.5) 25%, 
+                rgba(147, 51, 234, 0.7) 55%, 
+                rgba(17, 12, 46, 0.95) 88%, 
+                rgba(5, 4, 13, 1) 100%);
+            box-shadow: 
+                0 0 65px rgba(251, 191, 36, 0.65),
+                0 0 110px rgba(168, 85, 247, 0.5),
+                inset -10px -10px 30px rgba(0, 0, 0, 0.7),
+                inset 12px 12px 30px rgba(254, 240, 138, 0.6);
+            transform: scale(1.04);
+        }
+
+        /* 3D Card Flip Mechanics */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .tarot-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .tarot-card.flipped .tarot-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarot-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+
+        .tarot-back {
+            background: linear-gradient(145deg, #17123b 0%, #0c0921 100%);
+            border: 2px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .tarot-front {
+            background: linear-gradient(160deg, #1e174a 0%, #0f0b29 100%);
+            border: 2px solid #fbbf24;
+            transform: rotateY(180deg);
+        }
+
+        /* Tarot Card Back Geometric Pattern */
+        .tarot-pattern {
+            background-image: radial-gradient(rgba(251, 191, 36, 0.25) 1px, transparent 1px),
+                              radial-gradient(rgba(251, 191, 36, 0.15) 1px, #0c0921 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        /* Fortune Cookie Animation */
+        .cookie-left, .cookie-right {
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center;
+        }
+
+        .cookie-cracked .cookie-left {
+            transform: translateX(-28px) rotate(-22deg);
+        }
+
+        .cookie-cracked .cookie-right {
+            transform: translateX(28px) rotate(22deg);
+        }
+
+        .cookie-paper {
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            transform: scale(0.7) translateY(10px);
+        }
+
+        .cookie-cracked .cookie-paper {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05040d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e236c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Starry Night Animated Canvas Background -->
+    <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Nebula Glows -->
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-purple-900/20 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-amber-600/10 blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        
+        <!-- Header & Navigation -->
+        <header class="pt-8 pb-6 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-amber-500/15">
+            <div class="flex items-center gap-3">
+                <!-- Mystic Sun-Moon Emblem -->
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300/20 to-purple-600/30 border border-amber-400/50 flex items-center justify-center shadow-lg shadow-amber-500/10">
+                    <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        <path d="M19 3v4M21 5h-4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-wide text-gold-gradient">Աստղային Օրակուլ</h1>
+                    <p class="text-xs text-purple-200/70 tracking-widest uppercase">Ճակատագրի և Ինտուիցիայի Աշխարհ</p>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Pills -->
+            <nav class="flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+                <a href="#crystal-section" class="px-3.5 py-2 rounded-full glass-panel hover:border-amber-400/60 text-amber-100/90 transition">🔮 Բյուրեղյա Գունդ</a>
+                <a href="#tarot-section" class="px-3.5 py-2 rounded-full glass-panel hover:border-amber-400/60 text-amber-100/90 transition">🃏 Տարո Քարտեր</a>
+                <a href="#cookie-section" class="px-3.5 py-2 rounded-full glass-panel hover:border-amber-400/60 text-amber-100/90 transition">🥠 Բախտի Թխվածքաբլիթ</a>
+                <a href="#zodiac-section" class="px-3.5 py-2 rounded-full glass-panel hover:border-amber-400/60 text-amber-100/90 transition">✨ Հաջողության Հաշվիչ</a>
+            </nav>
+        </header>
+
+        <!-- Hero Intro -->
+        <section class="text-center py-10 sm:py-14 max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
+                <span>✦</span>
+                <span>Աստղերը խոսում են նրանց հետ, ովքեր պատրաստ են լսել</span>
+                <span>✦</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-bold leading-tight mb-4 text-white">
+                Բացահայտիր <span class="text-gold-gradient">Տիեզերքի</span> գաղտնի ուղերձները քեզ համար
+            </h2>
+            <p class="text-purple-200/80 text-sm sm:text-base leading-relaxed">
+                Կենտրոնացիր քո մտքերի վրա, խորը շունչ քաշիր և ընտրիր քո միստիկ գործիքը՝ օրվա խորհուրդը ստանալու, Տարոյի քարտերը բացելու կամ քո աստղային հաջողությունը հաշվարկելու համար։
+            </p>
+        </section>
+
+        <!-- SECTION 1: MYSTIC CRYSTAL BALL -->
+        <section id="crystal-section" class="mb-16 scroll-mt-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Decorative Corner Stars -->
+                <div class="absolute top-4 right-5 text-amber-400/30 text-2xl select-none">✧</div>
+                <div class="absolute bottom-4 left-5 text-amber-400/30 text-2xl select-none">✧</div>
+
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Օրվա Ուղերձ</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1 mb-2">Բախտագուշակի Բյուրեղյա Գունդ</h3>
+                    <p class="text-sm text-purple-200/75 mb-8">Հպվիր բյուրեղյա գնդին կամ սեղմիր կոճակը՝ տեսնելու, թե ինչ է շշնջում ճակատագիրն այսօր։</p>
+
+                    <!-- Interactive Crystal Ball Container -->
+                    <div class="flex flex-col items-center justify-center my-4">
+                        <div class="relative group cursor-pointer" id="crystal-trigger" role="button" tabindex="0" aria-label="Հպվել բյուրեղյա գնդին">
+                            <!-- Outer Rotating Mystic Ring -->
+                            <div class="absolute -inset-5 rounded-full border border-dashed border-amber-400/35 animate-spin-slow pointer-events-none"></div>
+                            <div class="absolute -inset-2 rounded-full border border-purple-400/20 pointer-events-none"></div>
+
+                            <!-- The Sphere -->
+                            <div id="crystal-orb" class="crystal-orb w-56 h-56 sm:w-64 sm:h-64 rounded-full flex items-center justify-center p-6 relative overflow-hidden animate-float">
+                                <!-- Swirling Mist Overlay -->
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(251,191,36,0.25),transparent_70%)] pointer-events-none"></div>
+                                
+                                <!-- Vision Text Inside Orb -->
+                                <div id="crystal-message-box" class="relative z-10 text-center transition-all duration-500">
+                                    <div id="crystal-icon" class="text-3xl mb-2 text-amber-200 drop-shadow">🔮</div>
+                                    <p id="crystal-text" class="text-sm sm:text-base font-medium text-amber-50 leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                                        Հպվիր ինձ՝ օրվա գաղտնիքը բացելու համար...
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Golden Pedestal Base -->
+                            <div class="w-36 h-6 mx-auto -mt-3 rounded-t-xl bg-gradient-to-r from-amber-700 via-amber-400 to-amber-700 shadow-lg border-t border-amber-200/60 relative z-20"></div>
+                            <div class="w-44 h-3.5 mx-auto rounded-full bg-gradient-to-r from-amber-900 via-amber-500 to-amber-900 shadow-xl"></div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button id="crystal-btn" class="mt-8 px-7 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-cosmic-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform active:scale-95 flex items-center gap-2">
+                            <span>✨</span>
+                            <span>Հարցնել Բյուրեղյա Գնդին</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 3-CARD TAROT SPREAD -->
+        <section id="tarot-section" class="mb-16 scroll-mt-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Ճակատագրի Խորհրդանիշներ</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Տարոյի 3 Քարտերի Բացում</h3>
+                        <p class="text-sm text-purple-200/75 mt-1">Սեղմիր յուրաքանչյուր քարտի վրա՝ բացահայտելու քո Անցյալը, Ներկան և Ապագան։</p>
+                    </div>
+                    <button id="shuffle-tarot-btn" class="self-start sm:self-auto px-5 py-2.5 rounded-full border border-amber-400/50 bg-amber-400/10 hover:bg-amber-400/20 text-amber-200 text-sm font-medium transition flex items-center gap-2 active:scale-95">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/>
+                            <path d="m18 2 4 4-4 4"/>
+                            <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/>
+                            <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/>
+                            <path d="m18 14 4 4-4 4"/>
+                        </svg>
+                        <span>Նորից խառնել քարտերը</span>
+                    </button>
+                </div>
+
+                <!-- 3 Tarot Cards Grid -->
+                <div id="tarot-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Cards will be dynamically injected here -->
+                </div>
+
+                <!-- Detailed Reading Panel (appears when at least 1 card is flipped) -->
+                <div id="tarot-reading-summary" class="mt-8 p-5 sm:p-6 rounded-2xl bg-cosmic-950/70 border border-amber-500/25 hidden transition-all">
+                    <h4 class="text-amber-300 font-mystic text-lg font-semibold mb-3 flex items-center gap-2">
+                        <span>📜</span>
+                        <span>Բացված քարտերի մեկնաբանություն</span>
+                    </h4>
+                    <div id="tarot-interpretations" class="space-y-3 text-sm text-purple-100/90 leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3 & 4: FORTUNE COOKIE & PERSONAL LUCK CALCULATOR -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- SECTION 3: FORTUNE COOKIE -->
+            <section id="cookie-section" class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Արևելյան Անակնկալ</span>
+                    <h3 class="text-2xl font-bold text-white mt-1 mb-2">Բախտի Թխվածքաբլիթ</h3>
+                    <p class="text-sm text-purple-200/75">Սեղմիր թխվածքաբլիթի վրա՝ այն կոտրելու և ներսի գաղտնի ուղերձն ու երջանիկ թվերը կարդալու համար։</p>
+                </div>
+
+                <!-- Interactive Cookie Stage -->
+                <div class="my-8 flex flex-col items-center justify-center relative min-h-[220px]">
+                    <div id="cookie-container" class="relative cursor-pointer select-none flex flex-col items-center" role="button" tabindex="0" aria-label="Կոտրել բախտի թխվածքաբլիթը">
+                        
+                        <!-- SVG Fortune Cookie -->
+                        <svg id="cookie-svg" class="w-48 h-36 drop-shadow-[0_12px_20px_rgba(245,158,11,0.25)] hover:scale-105 transition-transform" viewBox="0 0 220 150">
+                            <defs>
+                                <linearGradient id="cookieGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fcd34d"/>
+                                    <stop offset="55%" stop-color="#d97706"/>
+                                    <stop offset="100%" stop-color="#92400e"/>
+                                </linearGradient>
+                                <linearGradient id="cookieGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde68a"/>
+                                    <stop offset="55%" stop-color="#b45309"/>
+                                    <stop offset="100%" stop-color="#78350f"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Left Half -->
+                            <g class="cookie-left">
+                                <path d="M110,30 C65,20 25,55 30,98 C33,122 58,132 82,118 C98,108 106,85 110,65 Z" fill="url(#cookieGradLeft)" stroke="#fef08a" stroke-width="1.5"/>
+                                <path d="M45,88 C62,75 85,78 102,92" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            </g>
+                            <!-- Right Half -->
+                            <g class="cookie-right">
+                                <path d="M110,30 C155,20 195,55 190,98 C187,122 162,132 138,118 C122,108 114,85 110,65 Z" fill="url(#cookieGradRight)" stroke="#fef08a" stroke-width="1.5"/>
+                                <path d="M175,88 C158,75 135,78 118,92" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            </g>
+                        </svg>
+
+                        <!-- Fortune Paper Slip -->
+                        <div id="cookie-paper" class="cookie-paper mt-2 w-full max-w-sm bg-[#fffbeb] text-cosmic-950 px-5 py-4 rounded-xl shadow-2xl border-y-4 border-amber-500 text-center">
+                            <p id="cookie-fortune-text" class="font-mystic font-semibold text-sm sm:text-base text-amber-950 leading-snug">
+                                «Մեծ հաջողությունը թակում է այն դուռը, որը բաց է նոր գաղափարների համար»։
+                            </p>
+                            <div class="mt-2.5 pt-2 border-t border-amber-300/70 flex items-center justify-center gap-2 text-xs font-bold text-amber-800">
+                                <span>Երջանիկ թվեր՝</span>
+                                <span id="cookie-lucky-numbers" class="tracking-wider bg-amber-200/80 px-2.5 py-0.5 rounded-full text-amber-950">7 • 14 • 21 • 33 • 49</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button id="cookie-btn" class="w-full sm:w-auto px-6 py-3 rounded-full bg-cosmic-800 hover:bg-cosmic-700 border border-amber-400/50 text-amber-200 font-semibold text-sm transition active:scale-95">
+                        🥠 Կոտրել Թխվածքաբլիթը
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: PERSONAL LUCK & ZODIAC VIBE -->
+            <section id="zodiac-section" class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between scroll-mt-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Աստղագուշակություն</span>
+                    <h3 class="text-2xl font-bold text-white mt-1 mb-2">Անհատական Հաջողության Հաշվիչ</h3>
+                    <p class="text-sm text-purple-200/75 mb-6">Մուտքագրիր անունդ և ընտրիր կենդանակերպի նշանդ՝ օրվա աստղային էներգիան բացահայտելու համար։</p>
+
+                    <!-- Form Inputs -->
+                    <form id="luck-form" class="space-y-4">
+                        <div>
+                            <label for="user-name" class="block text-xs font-medium text-amber-200/90 mb-1.5">Քո Անունը</label>
+                            <input type="text" id="user-name" required placeholder="Օրինակ՝ Անի կամ Արամ" 
+                                class="w-full px-4 py-3 rounded-xl bg-cosmic-950/80 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-white placeholder-purple-300/40 text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="zodiac-sign" class="block text-xs font-medium text-amber-200/90 mb-1.5">Կենդանակերպի Նշան</label>
+                            <select id="zodiac-sign" required
+                                class="w-full px-4 py-3 rounded-xl bg-cosmic-950/80 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-white text-sm transition">
+                                <option value="aries">♈ Խոյ (Մարտ 21 - Ապրիլ 19)</option>
+                                <option value="taurus">♉ Ցուլ (Ապրիլ 20 - Մայիս 20)</option>
+                                <option value="gemini">♊ Երկվորյակներ (Մայիս 21 - Հունիս 20)</option>
+                                <option value="cancer">♋ Խեցգետին (Հունիս 21 - Հուլիս 22)</option>
+                                <option value="leo">♌ Առյուծ (Հուլիս 23 - Օգոստոս 22)</option>
+                                <option value="virgo">♍ Կույս (Օգոստոս 23 - Սեպտեմբեր 22)</option>
+                                <option value="libra">♎ Կշեռք (Սեպտեմբեր 23 - Հոկտեմբեր 22)</option>
+                                <option value="scorpio">♏ Կարիճ (Հոկտեմբեր 23 - Նոյեմբեր 21)</option>
+                                <option value="sagittarius">♐ Աղեղնավոր (Նոյեմբեր 22 - Դեկտեմբեր 21)</option>
+                                <option value="capricorn">♑ Այծեղջյուր (Դեկտեմբեր 22 - Հունվար 19)</option>
+                                <option value="aquarius">♒ Ջրհոս (Հունվար 20 - Փետրվար 18)</option>
+                                <option value="pisces">♓ Ձկներ (Փետրվար 19 - Մարտ 20)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-cosmic-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition active:scale-95">
+                            ✨ Հաշվել Օրվա Հաջողությունը
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Result Display Box -->
+                <div id="luck-result" class="mt-6 p-5 rounded-2xl bg-cosmic-950/85 border border-amber-400/40 hidden animate-fade-in">
+                    <div class="flex items-center justify-between border-b border-amber-500/20 pb-3 mb-3">
+                        <div>
+                            <h4 id="result-title" class="font-mystic font-bold text-amber-300 text-base">Անի • ♈ Խոյ</h4>
+                            <p class="text-xs text-purple-300/70">Այսօրվա աստղային կանխատեսում</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="result-percent" class="text-2xl font-bold text-gold-gradient">94%</span>
+                            <span class="block text-[10px] uppercase tracking-wider text-amber-200/70">Հաջողություն</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-cosmic-800 rounded-full overflow-hidden mb-4">
+                        <div id="result-bar" class="h-full bg-gradient-to-r from-purple-500 via-amber-400 to-yellow-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Lucky Attributes Pills -->
+                    <div class="grid grid-cols-2 gap-3 mb-3 text-xs">
+                        <div class="p-2.5 rounded-xl bg-cosmic-900/90 border border-purple-500/20 flex items-center gap-2">
+                            <span id="result-color-dot" class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 shadow"></span>
+                            <div>
+                                <span class="text-purple-300/70 block">Երջանիկ գույն</span>
+                                <strong id="result-color" class="text-white">Ոսկեգույն</strong>
+                            </div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-cosmic-900/90 border border-purple-500/20 flex items-center gap-2">
+                            <span class="text-base">🔢</span>
+                            <div>
+                                <span class="text-purple-300/70 block">Երջանիկ թիվ</span>
+                                <strong id="result-number" class="text-white">7</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="result-vibe" class="text-xs sm:text-sm text-purple-100/90 leading-relaxed italic"></p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 border-t border-amber-500/15 text-center text-xs text-purple-300/60">
+            <p>✦ Աստղային Օրակուլ • Ստեղծված է մոգական ոգեշնչմամբ ✦</p>
+            <p class="mt-1">Հիշիր՝ աստղերը հուշում են ուղին, բայց քո ճակատագրի գլխավոր հեղինակը հենց դու ես։</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ==========================================
+        // 1. STARRY NIGHT CANVAS BACKGROUND
+        // ==========================================
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((canvas.width * canvas.height) / 5500);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.004,
+                    isGold: Math.random() > 0.78
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            if (shootingStars.length < 2 && Math.random() < 0.008) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8,
+                    y: Math.random() * canvas.height * 0.4,
+                    len: Math.random() * 90 + 50,
+                    speed: Math.random() * 10 + 8,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw twinkling stars
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.15) {
+                    star.speed = -star.speed;
+                }
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = star.isGold 
+                    ? `rgba(253, 224, 71, ${star.alpha})` 
+                    : `rgba(226, 232, 240, ${star.alpha})`;
+                ctx.fill();
+            });
+
+            // Draw occasional shooting stars
+            spawnShootingStar();
+            shootingStars.forEach((s, index) => {
+                ctx.beginPath();
+                const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.5);
+                grad.addColorStop(0, `rgba(254, 240, 138, ${s.alpha})`);
+                grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.8;
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - s.len, s.y - s.len * 0.5);
+                ctx.stroke();
+
+                s.x += s.speed;
+                s.y += s.speed * 0.5;
+                s.alpha -= 0.02;
+
+                if (s.alpha <= 0) {
+                    shootingStars.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateStars();
+
+
+        // ==========================================
+        // 2. MYSTIC CRYSTAL BALL LOGIC
+        // ==========================================
+        const crystalVisions = [
+            { icon: "🌟", text: "Այսօր քո ներքին ձայնը քեզ կուղղորդի դեպի անսպասելի, բայց շատ հաճելի հնարավորություն։" },
+            { icon: "🕊️", text: "Թող անցյալի կասկածները հեռանան. առջևում պարզ ու լուսավոր հորիզոն է բացվում։" },
+            { icon: "🔑", text: "Հարցը, որը երկար ժամանակ անհանգստացնում էր քեզ, շուտով կստանա ամենապարզ լուծումը։" },
+            { icon: "💫", text: "Անսպասելի հանդիպումը կամ հաղորդագրությունը կփոխի օրվադ տրամադրությունը դեպի լավը։" },
+            { icon: "🔥", text: "Քո ստեղծագործական էներգիան գագաթնակետին է. համարձակվիր սկսել այն, ինչ հետաձգում էիր։" },
+            { icon: "🌙", text: "Երբեմն լռությունն ու համբերությունը ավելի մեծ ուժ ունեն, քան շտապողական քայլերը։" },
+            { icon: "💎", text: "Քո բարությունն ու անկեղծությունը շուտով կվերադառնան քեզ կրկնակի առատությամբ։" },
+            { icon: "🧭", text: "Մի վախեցիր փոխել ուղղությունդ, եթե զգում ես, որ սիրտդ այլ տեղ է կանչում։" },
+            { icon: "✨", text: "Այսօր Տիեզերքը քո կողմից է. փոքրիկ ռիսկը կարող է բերել մեծ հաղթանակի։" },
+            { icon: "🌸", text: "Ժամանակ հատկացրու ինքդ քեզ. ներքին ներդաշնակությունը կգրավի նոր հաջողություններ։" }
+        ];
+
+        const crystalOrb = document.getElementById('crystal-orb');
+        const crystalTrigger = document.getElementById('crystal-trigger');
+        const crystalBtn = document.getElementById('crystal-btn');
+        const crystalIcon = document.getElementById('crystal-icon');
+        const crystalText = document.getElementById('crystal-text');
+        const crystalMsgBox = document.getElementById('crystal-message-box');
+        let lastVisionIndex = -1;
+
+        function consultCrystalBall() {
+            crystalOrb.classList.add('active-vision');
+            crystalMsgBox.style.opacity = '0';
+            crystalMsgBox.style.transform = 'scale(0.9)';
+
+            setTimeout(() => {
+                let idx;
+                do {
+                    idx = Math.floor(Math.random() * crystalVisions.length);
+                } while (idx === lastVisionIndex);
+                lastVisionIndex = idx;
+
+                crystalIcon.textContent = crystalVisions[idx].icon;
+                crystalText.textContent = crystalVisions[idx].text;
+
+                crystalMsgBox.style.opacity = '1';
+                crystalMsgBox.style.transform = 'scale(1)';
+            }, 420);
+
+            setTimeout(() => {
+                crystalOrb.classList.remove('active-vision');
+            }, 2200);
+        }
+
+        crystalTrigger.addEventListener('click', consultCrystalBall);
+        crystalBtn.addEventListener('click', consultCrystalBall);
+
+
+        // ==========================================
+        // 3. 3-CARD TAROT SPREAD LOGIC
+        // ==========================================
+        const tarotDeck = [
+            {
+                id: 'sun',
+                name: 'Արևը',
+                numeral: 'XIX',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="32" cy="32" r="12" fill="rgba(251,191,36,0.2)"/>
+                        <path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M50.4 13.6l-5.7 5.7M19.3 44.7l-5.7 5.7" stroke-linecap="round"/>
+                      </svg>`,
+                past: 'Անցյալում դու հաղթահարել ես մթությունը և ձեռք ես բերել կենսական կարևոր փորձ ու լավատեսություն։',
+                present: 'Ներկայումս քո կյանքում պարզության, ջերմության և հաջողության շրջան է։ Ամեն ինչ ընթանում է ճիշտ հունով։',
+                future: 'Ապագայում քեզ սպասվում է փայլուն հաղթանակ, ուրախություն և քո ջանքերի արժանի գնահատական։'
+            },
+            {
+                id: 'star',
+                name: 'Աստղը',
+                numeral: 'XVII',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="32,6 38,24 58,24 42,36 48,54 32,43 16,54 22,36 6,24 26,24" fill="rgba(251,191,36,0.18)"/>
+                        <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                      </svg>`,
+                past: 'Նույնիսկ դժվար պահերին հույսն ու հավատը քեզ օգնել են չկորցնել քո ճշմարիտ ուղին։',
+                present: 'Հիմա ներշնչանքի և հոգևոր վերականգնման ժամանակն է։ Վստահիր քո երազանքներին։',
+                future: 'Քո նվիրական ցանկություններից մեկը շուտով իրականություն կդառնա. աստղերը լուսավորում են ճանապարհդ։'
+            },
+            {
+                id: 'moon',
+                name: 'Լուսինը',
+                numeral: 'XVIII',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M40 12A22 22 0 1 0 52 44 18 18 0 1 1 40 12Z" fill="rgba(167,139,250,0.25)"/>
+                        <circle cx="46" cy="20" r="2" fill="currentColor"/>
+                        <circle cx="52" cy="28" r="1.5" fill="currentColor"/>
+                      </svg>`,
+                past: 'Անցյալում եղել են թաքնված հույզեր կամ անորոշություն, որոնք սովորեցրել են ավելի խորը զգալ մարդկանց։',
+                present: 'Այս պահին ոչ ամեն ինչ է տեսանելի առաջին հայացքից։ Ականջ դիր քո ինտուիցիային և երազներին։',
+                future: 'Շուտով մի կարևոր գաղտնիք կբացահայտվի, և մշուշը կցրվի՝ ցույց տալով իրական պատկերը։'
+            },
+            {
+                id: 'wheel',
+                name: 'Հաջողության Անիվը',
+                numeral: 'X',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="32" cy="32" r="22"/>
+                        <circle cx="32" cy="32" r="14" stroke-dasharray="4 3"/>
+                        <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                        <path d="M32 10v44M10 32h44M16.5 16.5l31 31M47.5 16.5l-31 31"/>
+                      </svg>`,
+                past: 'Անսպասելի շրջադարձը անցյալում փոխեց քո ծրագրերը, բայց ի վերջո բերեց դեպի ավելի լավ կետ։',
+                present: 'Ճակատագրի անիվը պտտվում է քո օգտին. պատրաստ եղիր արագ փոփոխությունների և նոր շանսերի։',
+                future: 'Մոտ ապագայում բարենպաստ պատահականությունը կբացի մի դուռ, որի մասին նույնիսկ չէիր մտածել։'
+            },
+            {
+                id: 'strength',
+                name: 'Ուժը',
+                numeral: 'VIII',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M32 8L50 16V32C50 44 41 53 32 57C23 53 14 44 14 32V16L32 8Z" fill="rgba(251,191,36,0.15)"/>
+                        <path d="M24 32c0-4 4-6 8-2 4-4 8-2 8 2 0 4-4 6-8 2-4 4-8 2-8-2Z"/>
+                      </svg>`,
+                past: 'Դու ցուցաբերել ես զարմանալի տոկունություն և ներքին հավասարակշռություն բարդ իրավիճակում։',
+                present: 'Քո իրական ուժը մեղմության, ինքնատիրապետման և վստահության մեջ է։ Դու կարող ես հաղթահարել ամեն ինչ։',
+                future: 'Քո համառությունն ու հոգու ամրությունը կբերեն կայուն հաղթանակի ցանկացած մարտահրավերի նկատմամբ։'
+            },
+            {
+                id: 'lovers',
+                name: 'Սեր և Ներդաշնակություն',
+                numeral: 'VI',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M32 52S12 39 12 24a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 28-20 28Z" fill="rgba(244,114,182,0.2)"/>
+                        <path d="M32 10v6M29 13h6" stroke-linecap="round"/>
+                      </svg>`,
+                past: 'Սրտանց կայացված մի որոշում կամ ջերմ հարաբերություն մեծ հետք է թողել քո հոգում։',
+                present: 'Այսօր կարևոր է լսել սրտիդ ձայնը և ներդաշնակություն ստեղծել քո և շրջապատի միջև։',
+                future: 'Առջևում սպասվում է խորը փոխըմբռնում, ջերմություն կամ նոր, ոգեշնչող միություն։'
+            },
+            {
+                id: 'hermit',
+                name: 'Իմաստությունը',
+                numeral: 'IX',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="32,10 44,24 44,44 32,54 20,44 20,24" fill="rgba(251,191,36,0.12)"/>
+                        <circle cx="32" cy="32" r="5" fill="currentColor"/>
+                        <path d="M32 6v4M32 54v4"/>
+                      </svg>`,
+                past: 'Մենության և խորհրդածության պահերը քեզ օգնել են ավելի լավ հասկանալ քո իրական արժեքները։',
+                present: 'Մի շտապիր. պատասխանները արդեն քո ներսում են։ Հանգիստ վերլուծությունը լավագույն խորհրդատուն է։',
+                future: 'Դու կգտնես քո ներքին լույսը և կդառնաս իմաստուն ուղեցույց ոչ միայն քեզ, այլև ուրիշների համար։'
+            },
+            {
+                id: 'traveler',
+                name: 'Ճանապարհորդը',
+                numeral: '0',
+                svg: `<svg class="w-16 h-16 text-amber-300" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="32" cy="32" r="22"/>
+                        <polygon points="32,14 38,32 32,50 26,32" fill="rgba(251,191,36,0.25)"/>
+                        <circle cx="32" cy="32" r="3" fill="currentColor"/>
+                      </svg>`,
+                past: 'Նոր փորձառությունների ձգտումը քեզ բերել է այնտեղ, որտեղ դու գտնվում ես հիմա։',
+                present: 'Դու կանգնած ես նոր արկածի և թարմ սկզբի շեմին։ Ազատվիր վախերից և առաջ քայլիր։',
+                future: 'Ապագան խոստանում է հետաքրքիր ճամփորդություն, նոր հորիզոններ և անսահման ազատության զգացում։'
+            }
+        ];
+
+        const positions = [
+            { key: 'past', label: 'Անցյալ', subtitle: 'Այն, ինչ ձևավորել է քեզ' },
+            { key: 'present', label: 'Ներկա', subtitle: 'Այս պահի էներգիան' },
+            { key: 'future', label: 'Ապագա', subtitle: 'Այն, ինչ գալիս է դեպի քեզ' }
+        ];
+
+        let selectedCards = [];
+        let flippedState = [false, false, false];
+
+        const tarotGrid = document.getElementById('tarot-grid');
+        const tarotSummary = document.getElementById('tarot-reading-summary');
+        const tarotInterpretations = document.getElementById('tarot-interpretations');
+        const shuffleTarotBtn = document.getElementById('shuffle-tarot-btn');
+
+        function drawThreeCards() {
+            const shuffled = [...tarotDeck].sort(() => Math.random() - 0.5);
+            selectedCards = shuffled.slice(0, 3);
+            flippedState = [false, false, false];
+            tarotSummary.classList.add('hidden');
+            tarotInterpretations.innerHTML = '';
+            renderTarotCards();
+        }
+
+        function renderTarotCards() {
+            tarotGrid.innerHTML = '';
+            selectedCards.forEach((card, idx) => {
+                const pos = positions[idx];
+                const cardWrapper = document.createElement('div');
+                cardWrapper.className = 'flex flex-col items-center';
+
+                cardWrapper.innerHTML = `
+                    <div class="text-center mb-3">
+                        <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">${pos.label}</span>
+                        <p class="text-[11px] text-purple-300/60 mt-1">${pos.subtitle}</p>
+                    </div>
+                    <div class="tarot-card perspective-1000 w-full max-w-[240px] h-[340px] cursor-pointer group" data-index="${idx}">
+                        <div class="tarot-card-inner">
+                            <!-- Card Back -->
+                            <div class="tarot-face tarot-back tarot-pattern p-3 flex items-center justify-center shadow-xl group-hover:border-amber-300 transition-colors">
+                                <div class="w-full h-full rounded-xl border border-amber-400/35 flex flex-col items-center justify-center p-4 text-center bg-cosmic-950/40">
+                                    <div class="w-16 h-16 rounded-full border border-amber-400/50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                        <span class="text-2xl text-amber-300">✦</span>
+                                    </div>
+                                    <span class="font-mystic text-xs tracking-widest text-amber-200/80 uppercase">Հպվիր՝ բացելու</span>
+                                </div>
+                            </div>
+                            <!-- Card Front -->
+                            <div class="tarot-face tarot-front p-4 flex flex-col items-center justify-between text-center shadow-2xl">
+                                <div class="w-full flex justify-between items-center text-xs text-amber-400/80 font-serif">
+                                    <span>✦</span>
+                                    <span>${card.numeral}</span>
+                                    <span>✦</span>
+                                </div>
+                                <div class="my-2 p-4 rounded-full bg-amber-400/10 border border-amber-400/30 shadow-inner">
+                                    ${card.svg}
+                                </div>
+                                <div>
+                                    <h4 class="font-mystic text-lg font-bold text-gold-gradient">${card.name}</h4>
+                                    <p class="text-xs text-purple-200/85 mt-2 leading-relaxed line-clamp-4">${card[pos.key]}</p>
+                                </div>
+                                <div class="w-12 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const cardEl = cardWrapper.querySelector('.tarot-card');
+                cardEl.addEventListener('click', () => flipTarotCard(idx, cardEl));
+                tarotGrid.appendChild(cardWrapper);
+            });
+        }
+
+        function flipTarotCard(index, cardEl) {
+            if (flippedState[index]) return;
+            flippedState[index] = true;
+            cardEl.classList.add('flipped');
+            updateTarotSummary();
+        }
+
+        function updateTarotSummary() {
+            const anyFlipped = flippedState.some(Boolean);
+            if (!anyFlipped) return;
+
+            tarotSummary.classList.remove('hidden');
+            tarotInterpretations.innerHTML = '';
+
+            selectedCards.forEach((card, idx) => {
+                if (flippedState[idx]) {
+                    const pos = positions[idx];
+                    const item = document.createElement('div');
+                    item.className = 'p-3 rounded-xl bg-cosmic-900/70 border border-purple-500/20';
+                    item.innerHTML = `
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-amber-400 font-bold text-xs uppercase">[${pos.label}]</span>
+                            <strong class="text-amber-200 font-mystic">${card.name}</strong>
+                        </div>
+                        <p class="text-purple-100/85 text-xs sm:text-sm">${card[pos.key]}</p>
+                    `;
+                    tarotInterpretations.appendChild(item);
+                }
+            });
+        }
+
+        shuffleTarotBtn.addEventListener('click', drawThreeCards);
+        drawThreeCards();
+
+
+        // ==========================================
+        // 4. FORTUNE COOKIE LOGIC
+        // ==========================================
+        const cookieFortunes = [
+            "Մեծ հաջողությունը թակում է այն դուռը, որը բաց է նոր գաղափարների համար։",
+            "Շուտով կստանաս մի լուր, որին սպասում էիր ավելի երկար, քան կարծում էիր։",
+            "Քո ժպիտը այսօր կդառնա ինչ-որ մեկի ամենալավ հիշողությունը։",
+            "Համարձակ քայլ կատարիր. հաջողությունը սիրում է վճռականներին։",
+            "Այն, ինչ փնտրում ես, նույնպես փնտրում է քեզ։",
+            "Փոքրիկ բարությունը, որ այսօր կանես, կվերադառնա մեծ հրաշքի տեսքով։",
+            "Նոր ծանոթությունը կբացի անսպասելի և շատ շահավետ հեռանկարներ։",
+            "Վստահիր ընթացքին. ամեն ինչ դասավորվում է քո լավագույն շահերից ելնելով։"
+        ];
+
+        const cookieContainer = document.getElementById('cookie-container');
+        const cookieBtn = document.getElementById('cookie-btn');
+        const cookieText = document.getElementById('cookie-fortune-text');
+        const cookieNumbers = document.getElementById('cookie-lucky-numbers');
+        let isCookieCracked = false;
+
+        function generateLuckyNumbers() {
+            const nums = new Set();
+            while (nums.size < 5) {
+                nums.add(Math.floor(Math.random() * 49) + 1);
+            }
+            return Array.from(nums).sort((a, b) => a - b).join(' • ');
+        }
+
+        function toggleCookie() {
+            if (!isCookieCracked) {
+                const msg = cookieFortunes[Math.floor(Math.random() * cookieFortunes.length)];
+                cookieText.textContent = `«${msg}»`;
+                cookieNumbers.textContent = generateLuckyNumbers();
+                cookieContainer.classList.add('cookie-cracked');
+                cookieBtn.textContent = '🔄 Նոր Թխվածքաբլիթ Վերցնել';
+                isCookieCracked = true;
+            } else {
+                cookieContainer.classList.remove('cookie-cracked');
+                cookieBtn.textContent = '🥠 Կոտրել Թխվածքաբլիթը';
+                isCookieCracked = false;
+            }
+        }
+
+        cookieContainer.addEventListener('click', toggleCookie);
+        cookieBtn.addEventListener('click', toggleCookie);
+
+
+        // ==========================================
+        // 5. PERSONAL LUCK & ZODIAC CALCULATOR
+        // ==========================================
+        const zodiacData = {
+            aries: { label: "♈ Խոյ", color: "Կրակոտ Կարմիր", hex: "#ef4444", baseLuck: 88, vibe: "Այսօր քո առաջնորդական որակներն ու վճռականությունը անկասելի են։ Հիանալի օր է նոր նախաձեռնությունների համար։" },
+            taurus: { label: "♉ Ցուլ", color: "Զմրուխտ Կանաչ", hex: "#10b981", baseLuck: 85, vibe: "Կայունությունն ու ներդաշնակությունը քո կողմից են։ Հաճելի անակնկալ է սպասվում ֆինանսական կամ անձնական ոլորտում։" },
+            gemini: { label: "♊ Երկվորյակներ", color: "Արևային Դեղին", hex: "#facc15", baseLuck: 91, vibe: "Քո հմայքն ու սրամտությունը գրավում են ճիշտ մարդկանց։ Կարևոր զրույցը նոր դռներ կբացի։" },
+            cancer: { label: "♋ Խեցգետին", color: "Մարգարտյա Արծաթագույն", hex: "#e2e8f0", baseLuck: 84, vibe: "Ինտուիցիադ այսօր սուր է, ինչպես երբեք։ Լսիր սրտիդ ձայնին և ժամանակ տրամադրիր հարազատներին։" },
+            leo: { label: "♌ Առյուծ", color: "Արքայական Ոսկեգույն", hex: "#fbbf24", baseLuck: 95, vibe: "Դու ուշադրության կենտրոնում ես։ Քո ստեղծագործական փայլն ու առատաձեռնությունը բերում են մեծ հաջողություն։" },
+            virgo: { label: "♍ Կույս", color: "Երկնագույն Սաֆիր", hex: "#38bdf8", baseLuck: 87, vibe: "Ուշադրությունը մանրուքների նկատմամբ այսօր կտա փայլուն արդյունք։ Ամեն ինչ ընթանում է ըստ քո ծրագրի։" },
+            libra: { label: "♎ Կշեռք", color: "Նուրբ Վարդագույն", hex: "#f472b6", baseLuck: 90, vibe: "Գեղեցկությունն ու հավասարակշռությունը ուղեկցում են քեզ։ Հիանալի օր է սիրո, արվեստի և համաձայնության համար։" },
+            scorpio: { label: "♏ Կարիճ", color: "Խորը Բորդո", hex: "#be123c", baseLuck: 89, vibe: "Քո ներքին ուժն ու խորաթափանցությունը թույլ են տալիս տեսնել այն, ինչ ուրիշները չեն նկատում։" },
+            sagittarius: { label: "♐ Աղեղնավոր", color: "Միստիկ Մանուշակագույն", hex: "#a855f7", baseLuck: 93, vibe: "Արկածների և նոր գիտելիքների ոգին քեզ տանում է դեպի հաջողություն։ Լավատեսությունդ վարակիչ է։" },
+            capricorn: { label: "♑ Այծեղջյուր", color: "Գիշերային Կապույտ", hex: "#3b82f6", baseLuck: 86, vibe: "Քո համբերությունն ու աշխատասիրությունը տալիս են շոշափելի պտուղներ։ Կայուն առաջընթացի օր է։" },
+            aquarius: { label: "♒ Ջրհոս", color: "Փիրուզագույն", hex: "#2dd4bf", baseLuck: 92, vibe: "Անսովոր և օրիգինալ գաղափարները այսօր կգտնեն իրենց աջակիցներին։ Մի վախեցիր տարբերվելուց։" },
+            pisces: { label: "♓ Ձկներ", color: "Ծովային Լազուր", hex: "#818cf8", baseLuck: 88, vibe: "Երազանքներն ու իրականությունը միահյուսվում են։ Ստեղծագործական ոգեշնչումն ու բարությունը քո գլխավոր ուժն են։" }
+        };
+
+        const luckForm = document.getElementById('luck-form');
+        const luckResult = document.getElementById('luck-result');
+
+        luckForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('user-name').value.trim();
+            const signKey = document.getElementById('zodiac-sign').value;
+            if (!nameInput) return;
+
+            const signInfo = zodiacData[signKey];
+            // Generate deterministic-feeling yet dynamic daily score based on name + date
+            const today = new Date().getDate();
+            let nameSum = 0;
+            for (let i = 0; i < nameInput.length; i++) {
+                nameSum += nameInput.charCodeAt(i);
+            }
+
+            const variance = ((nameSum + today) % 13) - 4; // -4 to +8
+            const finalPercent = Math.min(99, Math.max(76, signInfo.baseLuck + variance));
+            const luckyNum = ((nameSum * today) % 36) + 1;
+
+            document.getElementById('result-title').textContent = `${nameInput} • ${signInfo.label}`;
+            document.getElementById('result-percent').textContent = `${finalPercent}%`;
+            document.getElementById('result-color').textContent = signInfo.color;
+            document.getElementById('result-color-dot').style.backgroundColor = signInfo.hex;
+            document.getElementById('result-number').textContent = luckyNum;
+            document.getElementById('result-vibe').textContent = `«${signInfo.vibe}»`;
+
+            luckResult.classList.remove('hidden');
+            const bar = document.getElementById('result-bar');
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = `${finalPercent}%`;
+            }, 60);
+        });
+    </script>
+</body>
+</html>
